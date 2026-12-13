@@ -131,18 +131,18 @@ export const products = [
     ],
     "captures": {
       "light": {
-        "file": "distro-light.jpeg",
-        "alt": "Retro Distro Library showing a matched Game Boy file and file details in light mode",
-        "label": "Library · Windows 959ef2f · Light"
+        "file": "distro-light.png",
+        "alt": "Retro Distro Library showing Black Castle (World), a matched and hashed Game Boy file, with file details open in light mode",
+        "label": "Library · Linux e155e40 · Light"
       },
       "dark": {
-        "file": "distro-dark.jpeg",
-        "alt": "Retro Distro Archive showing a successful verification in dark mode",
-        "label": "Archive verification · Windows 959ef2f · Dark"
+        "file": "distro-dark.png",
+        "alt": "Retro Distro Library showing the same matched and hashed Black Castle (World) record with file details open in dark mode",
+        "label": "Library · Linux e155e40 · Dark"
       }
     },
-    "provenance": "Published first-export walkthrough; different stages of the same sample run.",
-    "captureLink": "https://retrodistro.com/docs/first-export/"
+    "provenance": "Matched native captures from the qualified Linux e155e40 candidate; real homebrew sample.",
+    "captureLink": "https://github.com/zevarix/retro-gateway/issues/2"
   },
   {
     "id": "arcade",
