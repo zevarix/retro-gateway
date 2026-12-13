@@ -69,7 +69,7 @@ export const products = [
       }
     },
     "provenance": "Matched native qualification captures of the same real catalog record; historical build 5a78b43.",
-    "captureLink": "https://github.com/zevarix/retro-fetcher/blob/5de25d036f7ab53386abb82cf21833718f28665b/docs/design/2026-12-05-catalog-desktop-redesign/native-final-qualification/README.md"
+    "captureLink": "https://github.com/zevarix/retro-fetcher/blob/2df29481fea12cc3d4934f46988aac49d6b1174e/docs/design/2026-12-05-catalog-desktop-redesign/native-final-qualification/README.md"
   },
   {
     "id": "rg002",
