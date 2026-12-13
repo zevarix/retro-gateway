@@ -191,6 +191,10 @@ export const products = [
     "links": [
       [
         "Explore Arcade Builders ↗",
+        "https://arcade.builders/"
+      ],
+      [
+        "View the repository",
         "https://github.com/zevarix/arcade-builders"
       ]
     ],

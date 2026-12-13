@@ -9,13 +9,16 @@ repository subpath.
 ## Link check — December 13, 2026 UTC
 
 The public Fetcher and Distro homepages and guides, and the Zevarix Themes
-site, returned HTTP 200 through the control host. The Arcade Builders custom
-domain returned an HTTPS certificate hostname mismatch. GitHub Pages reports
-that custom domain with HTTPS enforcement off. Its default GitHub Pages URL
-redirects to HTTP on the custom domain. The Gateway entry therefore links to
-the public Arcade Builders repository until the project has a verified HTTPS
-website. Do not disable certificate verification or downgrade the public CTA
-to HTTP.
+site, returned HTTP 200 through the control host. Earlier Arcade Builders
+checks failed certificate hostname validation, so the entry temporarily
+linked to its repository. Subsequent December 13 checks confirm that GitHub
+Pages now reports an approved certificate for both arcade.builders and
+www.arcade.builders (expires March 13, 2027). Normal verified HTTPS requests
+to the homepage, www alias and handbook returned HTTP 200; www redirects to
+the HTTPS apex. The direct website CTA and separate repository link are
+restored. HTTPS enforcement remains off in Pages and is owned by
+[Arcade Builders #3](https://github.com/zevarix/arcade-builders/issues/3).
+Do not bypass certificate verification.
 
 ## Reviewed artifact promotion
 
@@ -46,6 +49,6 @@ unexercised until the destination and deployment are authorized.
   DNS records and certificate issuance before modifying configuration.
 - Publish only the reviewed static build. Verify the actual HTTPS homepage,
   both appearances, the images, navigation, crawler files and license
-  notices. Recheck Arcade Builders HTTPS before restoring its direct CTA.
+  notices. Recheck all external project links at launch.
 
 This branch prepares the manual publication workflow, but does not enable Pages, modify DNS, dispatch that workflow, or deploy the website.
