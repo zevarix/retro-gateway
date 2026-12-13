@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -75,6 +75,42 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
       const page=await auditContext.newPage();
       await page.goto(url);
       await page.waitForFunction(()=>document.documentElement.dataset["mode"]==="light");
+      const canonical = "https://retrogateway.com/";
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical);
+      assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), canonical);
+      assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
+      const integrity = await page.evaluate(() => {
+        const ids = [...document.querySelectorAll<HTMLElement>("[id]")].map(element => element.id);
+        return {
+          duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
+          brokenAnchors: [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+            .map(link => link.getAttribute("href") ?? "")
+            .filter(href => !document.getElementById(href.slice(1))),
+          localLinks: [...new Set([...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')]
+            .map(link => link.getAttribute("href") ?? ""))],
+        };
+      });
+      assert.deepEqual(integrity.duplicateIds, []);
+      assert.deepEqual(integrity.brokenAnchors, []);
+      for (const path of integrity.localLinks) {
+        assert.ok((await page.request.get(new URL(path, url).href)).ok(), `Broken local link: ${path}`);
+      }
+      const robots = await page.request.get(url + "/robots.txt");
+      assert.ok(robots.ok());
+      assert.ok((await robots.text()).includes("Sitemap: " + canonical + "sitemap.xml"));
+      const sitemap = await page.request.get(url + "/sitemap.xml");
+      assert.ok(sitemap.ok());
+      assert.ok((await sitemap.text()).includes("<loc>" + canonical + "</loc>"));
+      const notices = await page.request.get(url + "/licenses/fonts.txt");
+      assert.ok(notices.ok());
+      const noticeText = await notices.text();
+      for (const family of ["archivo", "barlow-condensed", "exo-2", "silkscreen", "space-mono"]) {
+        const license = await readFile(new URL(`../node_modules/@fontsource/${family}/LICENSE`, import.meta.url), "utf8");
+        assert.ok(noticeText.includes(license), `Incomplete font license: ${family}`);
+      }
+      const themesLicense = await page.request.get(url + "/licenses/themes.txt");
+      assert.ok(themesLicense.ok());
+      assert.equal(await themesLicense.text(), await readFile(new URL("../public/licenses/themes.txt", import.meta.url), "utf8"));
       const ids=await page.locator(".swatch-card").evaluateAll(cards=>cards.map(card=>card.getAttribute("data-palette")).filter((id):id is string=>id!==null));
       const violations:string[]=[];
       for(const id of ids) {

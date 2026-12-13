@@ -18,6 +18,10 @@ import ModeToggle from "../components/ModeToggle.astro";
 import ProductSpread from "../components/ProductSpread.astro";
 import ThemeGallery from "../components/ThemeGallery.astro";
 import {products} from "../data/products";
+if (!Astro.site) throw new Error("The production site origin must be configured");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const title = "Retro Gateway — The Collection, Vol. 01";
+const description = "Discover, preserve, prepare and build. The Retro Gateway family of tools for retro gaming collections and arcade hardware.";
 ---
 <!doctype html>
 <html lang="en">
@@ -25,11 +29,18 @@ import {products} from "../data/products";
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="description" content="Discover, preserve, prepare and build. The Retro Gateway family of tools for retro gaming collections and arcade hardware."/>
-<meta property="og:title" content="Retro Gateway — The collection"/>
-<meta property="og:description" content="A family of tools for retro gaming collections, arcade hardware and shared themes."/>
+<meta name="description" content={description}/>
+<link rel="canonical" href={canonical.href}/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Retro Gateway"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical.href}/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
 <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + "favicon.svg"}/>
-<title>Retro Gateway — The Collection, Vol. 01</title>
+<title>{title}</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -143,7 +154,7 @@ import {products} from "../data/products";
     <div><h2>The collection</h2><nav aria-label="Collection">{products.map(p => <a href={"#" + p.id}>{p.name}</a>)}<a href="#loop">The loop</a><a href="#themes">Theme gallery</a></nav></div>
     <div><h2>Elsewhere</h2><nav aria-label="External projects">{products.map(p => <a href={p.links[0][1]}>{p.name} ↗</a>)}<a href="https://github.com/zevarix/themes">Zevarix Themes ↗</a><a href="https://github.com/zevarix/retro-gateway">Retro Gateway on GitHub ↗</a></nav></div>
   </div>
-  <div class="legal"><span>Copyright (c) 2026 Peder Klockmann</span><span>The Retro Gateway Collection · Vol. 01</span></div>
+  <div class="legal"><span>Copyright (c) 2026 Peder Klockmann</span><span>The Retro Gateway Collection · Vol. 01</span><span><a href={import.meta.env.BASE_URL + "licenses/fonts.txt"}>Font licenses</a> · <a href={import.meta.env.BASE_URL + "licenses/themes.txt"}>Theme license</a></span></div>
 </footer>
 <dialog class="jump-dialog" id="jumpDialog" aria-labelledby="jumpTitle">
   <div class="jump-box"><div class="jump-head"><span id="jumpTitle" class="kicker">Jump to</span><input id="jumpInput" type="search" placeholder="Search sections…" aria-label="Search sections" autocomplete="off"/><button id="jumpClose" type="button" aria-label="Close jump dialog">×</button></div><ul id="jumpList" class="jump-list"></ul><div class="jump-foot"><span>↑↓ Move</span><span>Enter Jump</span><span>Esc Close</span><span>Ctrl K anywhere</span></div></div>
