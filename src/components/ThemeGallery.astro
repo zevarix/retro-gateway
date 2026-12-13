@@ -1,0 +1,25 @@
+---
+import ModeToggle from "./ModeToggle.astro";
+import { palettes } from "../data/themes";
+import type {Mode} from "../data/products";
+const modes = ["light","dark"] as const satisfies readonly Mode[];
+---
+<section class="block gallery-band" id="themes" aria-labelledby="themes-title">
+  <div class="section-head"><p class="kicker" style="margin:0">RG-004 / Shared technology</p><span class="folio">Vol. 01 · p. 06</span></div>
+  <h2 class="display sm" id="themes-title">Pick a shell.</h2>
+  <p class="lede">Explore the open-source Zevarix Themes collection. The gallery below brings selected retro hardware-inspired palettes to Retro Gateway. Every palette has a light and dark appearance. Try one here, then browse the full collection or use a palette in your own project.</p>
+  <div class="now-showing" aria-live="polite"><span class="lbl">Now showing</span><b id="nowShowingName">Grey Box</b><span class="swatches" id="nowShowingSwatches" aria-hidden="true"></span><span class="mono" id="nowShowingMode"></span><span class="spacer"></span><ModeToggle /></div>
+  <div class="palette-grid" id="paletteGrid" role="group" aria-label="Colorations — select to apply">
+    {palettes.map(p => <button type="button" class="swatch-card" data-palette={p.id} aria-pressed={p.id === "grey-box" ? "true" : "false"} aria-label={"Apply " + p.name + (p.proposal ? " design proposal" : "")}>
+      <span class="split" aria-hidden="true">{modes.map(mode => {const v=p[mode];return <span class="half" style={`background:${v.ground};color:${v.ink}`}><span class="mode">{mode}</span><span class="aa">Aa</span><span class="chiprow"><i style={`background:${v.ground}`}></i><i style={`background:${v.card}`}></i><i style={`background:${v.ink}`}></i></span></span>})}</span>
+      <span class="poprow" aria-hidden="true">{p.pop.map(c => <i style={`background:${c}`}></i>)}</span>
+      <span class="sw-body"><span class="sw-name">{p.name}{p.proposal && <span class="proposal-tag">Design proposal</span>}</span><span class="src">{p.source}</span><span class="hexes">pop {p.pop.join(" ")}<br/>ground {p.light.ground} / {p.dark.ground}</span><span class="applied">● Applied to this page</span></span>
+    </button>)}
+  </div>
+  <div class="gallery-foot">
+    <a class="cta" href="https://zevarix.github.io/themes/">Explore Zevarix Themes ↗</a>
+    <a class="cta secondary" href="https://github.com/zevarix/themes">GitHub repository</a>
+    <button class="cta secondary" id="exportPaletteGallery" type="button">Export gallery palettes (JSON)</button>
+    <p>MIT-licensed upstream palettes are identified by their source in the export. Grey Box is the Gateway adaptation; Arcade Afterglow and Phosphor Terminal are design proposals, not upstream releases. Application screenshots follow light or dark, not the selected palette.</p>
+  </div>
+</section>

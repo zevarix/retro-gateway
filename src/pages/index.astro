@@ -1,0 +1,144 @@
+---
+import "../styles/catalogue.css";
+import ModeToggle from "../components/ModeToggle.astro";
+import ProductSpread from "../components/ProductSpread.astro";
+import ThemeGallery from "../components/ThemeGallery.astro";
+import {products} from "../data/products";
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="Discover, preserve, prepare and build. The Retro Gateway family of tools for retro gaming collections and arcade hardware."/>
+<meta property="og:title" content="Retro Gateway — The collection"/>
+<meta property="og:description" content="A family of tools for retro gaming collections, arcade hardware and shared themes."/>
+<link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + "favicon.svg"}/>
+<title>Retro Gateway — The Collection, Vol. 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Exo+2:ital,wght@0,600;0,800;1,700;1,800&amp;family=Silkscreen:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<div class="stage">
+<div class="frame" id="frame">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="rg-cabinet" viewBox="0 0 32 32"><rect x="6" y="2" width="20" height="5" fill="#d63a2f"/><rect x="8" y="3.5" width="2.5" height="2" fill="#f7f0dc"/><rect x="12" y="3.5" width="8" height="2" fill="#f7f0dc"/><rect x="21.5" y="3.5" width="2.5" height="2" fill="#f7f0dc"/><rect x="7" y="7" width="18" height="24" fill="#23242a"/><rect x="7" y="7" width="1.8" height="24" fill="#454854"/><rect x="23.2" y="7" width="1.8" height="24" fill="#454854"/><rect x="9.5" y="8.5" width="13" height="9" fill="#101114"/><rect x="11" y="10" width="10" height="6" fill="#dff0f2"/><rect x="13.8" y="10.4" width="4.4" height="5.2" fill="#2b5fc7"/><rect x="13.8" y="10.4" width="1" height="1" fill="#dff0f2"/><rect x="17.2" y="10.4" width="1" height="1" fill="#dff0f2"/><rect x="14.6" y="11.7" width="2.8" height="2.4" fill="#f7f0dc"/><rect x="14.6" y="11.7" width="2.8" height="0.9" fill="#d63a2f"/><rect x="4" y="20" width="24" height="3.5" fill="#3a3d47"/><rect x="4" y="23.5" width="24" height="1" fill="#101114"/><rect x="8.8" y="18.8" width="1.1" height="2" fill="#f7f0dc"/><circle cx="9.35" cy="17.8" r="2.5" fill="#d63a2f"/><circle cx="8.55" cy="17" r="0.8" fill="#f7f0dc"/><rect x="16.5" y="20.8" width="3.2" height="1.9" fill="#f0b429"/><rect x="20.6" y="20.8" width="3.2" height="1.9" fill="#2f9e57"/><rect x="12" y="25.5" width="8" height="4.6" fill="#f7f0dc"/><rect x="12.9" y="26.3" width="6.2" height="3.1" fill="#23242a"/><rect x="14.2" y="26.8" width="1.2" height="2" fill="#f0b429"/><rect x="16.6" y="26.8" width="1.2" height="2" fill="#f0b429"/><rect x="6.5" y="30.2" width="19" height="1.3" fill="#3a3d47"/></symbol></defs></svg>
+<div class="popstrip" aria-hidden="true"><i style="background:var(--pop1)"></i><i style="background:var(--pop2)"></i><i style="background:var(--pop3)"></i><i style="background:var(--pop4)"></i></div>
+  <header class="masthead">
+    <div class="mast-top">
+      <a class="wordmark" href="#top"><svg class="rg-mark" width="32" height="32" role="img" aria-label="Retro Gateway cabinet mark"><use href="#rg-cabinet"/></svg><span>Retro<span class="gw">Gateway</span></span></a>
+      <div class="mast-vol"><b>The Retro Gateway Collection</b><br>Vol. 01 · Tools for the retro gaming hobby</div>
+      <div class="mast-controls">
+        <button class="jump-btn" id="jumpBtn" type="button" aria-haspopup="dialog">Jump to… <kbd>Ctrl K</kbd></button>
+        <ModeToggle />
+      </div>
+    </div>
+    <nav class="mast-nav" aria-label="Site">
+      <a href="#rg001"><span class="catno">RG-001</span>Retro Fetcher</a>
+      <a href="#rg002"><span class="catno">RG-002</span>Retro Distro</a>
+      <a href="#arcade"><span class="catno">RG-003</span>Arcade Builders</a>
+      <a href="#loop">The loop</a>
+      <a href="#themes">Theme gallery</a>
+      <a href="https://github.com/zevarix/retro-gateway">GitHub ↗</a>
+    </nav>
+  </header>
+<main id="main">
+<section class="block" id="top">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">The Retro Gateway Collection / Vol. 01</p>
+      <h1 class="display">The collection.</h1>
+      <p class="lede">Discover, preserve, and prepare your retro game collection. Design the arcade you want to build. A family of focused tools for the hobby, with shared themes and local-first workflows.</p>
+      <div class="hero-apps">
+        {products.map(p => <a class="hero-app" href={"#" + p.id}><span class="catno">{p.number}</span><b>{p.name}</b><span class="role">{p.tagline}</span><span class="status-stack end"><span class:list={["pill",p.statusClass]}><span class="pill-icon" aria-hidden="true">◐</span>{p.status}</span><span class="status-note">{p.note}</span></span></a>)}
+      </div>
+      <p class="mono" style="margin-top:1rem">Tools for your own collection and lawful sources. No game files are distributed by Retro Gateway.</p>
+    </div>
+    <div class="contents">
+      <div class="contents-head"><svg class="rg-mark" width="34" height="34" role="img" aria-label="Retro Gateway cabinet mark"><use href="#rg-cabinet"/></svg><div><h3>Contents</h3><p>One catalogue, three projects and the shared technology behind them.</p></div></div>
+      <ol>
+        {products.map(p => <li><span class="no rg">{p.number}</span><a href={"#" + p.id}>{p.name}</a><span class="pg">p. {p.page}</span></li>)}
+        <li><span class="no">LOOP</span><a href="#loop">Identify → Fill the gaps → Prepare</a><span class="pg">p. 05</span></li>
+        <li><span class="no">THEMES</span><a href="#themes">Zevarix Themes — Pick a shell</a><span class="pg">p. 06</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+{products.map((product,index) => <ProductSpread {product} flip={index % 2 === 1}/>)}
+<section class="block" id="loop">
+    <div class="section-head">
+      <p class="kicker" style="margin:0">The loop / Guided setup</p>
+      <span class="folio">Vol. 01 · p. 05</span>
+    </div>
+    <h2 class="display sm">Identify → Fill the gaps → Prepare.</h2>
+    <p class="lede">One loop, two tools, three guided steps — a simple way to use the apps together, so you always know which step you are on and what happens next. Distro knows what you have and what's missing; Fetcher fills the gaps under your review; Distro reviews the verified return and prepares the library for play.</p>
+    <div class="guided-steps" aria-label="Illustrative collection workflow">
+      <span class="gstep"><span class="gnum">1</span> Identify</span><span class="gline" aria-hidden="true"></span>
+      <span class="gstep"><span class="gnum">2</span> Fill the gaps</span><span class="gline" aria-hidden="true"></span>
+      <span class="gstep done"><span class="gnum">3</span> Prepare</span>
+      
+    </div>
+    <div class="loop-diagram">
+      <div class="loop-node">
+        <span class="stage-num">Step 1 of 3 · Retro Distro</span>
+        <h4>Identify</h4>
+        <p>Know what's missing. Distro identifies your existing files against catalog metadata and exports a FixDAT for the missing items.</p>
+        <span class="pill amber"><span class="pill-icon" aria-hidden="true">◐</span>In development</span>
+        <p class="step-state mono">Step state · Start here</p>
+      </div>
+      <div class="cable-arrow" aria-hidden="true">→</div>
+      <div class="loop-node">
+        <span class="stage-num">Step 2 of 3 · Retro Fetcher</span>
+        <h4>Fill the gaps</h4>
+        <p>Complete the set. Review the download plan, run it with Stop and Resume, and verify every file against the catalogue as it lands.</p>
+        <span class="status-stack">
+          <span class="pill blue"><span class="pill-icon" aria-hidden="true">◐</span>In qualification</span>
+          <span class="status-note">First public release pending</span>
+        </span>
+        <p class="step-state mono">Step state · Review &amp; approve</p>
+      </div>
+      <div class="cable-arrow" aria-hidden="true">→</div>
+      <div class="loop-node">
+        <span class="stage-num">Step 3 of 3 · Retro Distro</span>
+        <h4>Prepare</h4>
+        <p>Prepare to play. Review verified returns, archive selected files, and prepare an export for your frontend.</p>
+        <span class="chip-row"><span class="pill amber"><span class="pill-icon" aria-hidden="true">◐</span>In development</span><span class="pill green"><span class="pill-icon" aria-hidden="true">✓</span>Ready</span></span>
+        <p class="step-state mono">Step state · Ready to play</p>
+      </div>
+    </div>
+    <div class="linkcable">
+      <p class="kicker">Link cable / The handoff</p>
+      <h3>Better together. Either app works on its own.</h3>
+      <p>The gate between the two tools is a file, not a service: Distro exports missing-file metadata, Fetcher works from exactly that list, and only verified files come back. Run one app without the other whenever that suits you — the loop is an offer, not a requirement.</p>
+      <div class="cable-steps">
+        <div class="cable-step"><span class="no">Handoff 01 · Distro →</span><p>Missing-file metadata leaves Distro: what the catalogue expects and your archive doesn't hold yet.</p></div>
+        <div class="cable-step"><span class="no">Handoff 02 · Fetcher</span><p>Fetcher turns the list into a plan you review, downloads under your control, and verifies every file.</p></div>
+        <div class="cable-step"><span class="no">Handoff 03 · → Distro</span><p>Verified files return through the handoff folder for a separate, reviewed import into Distro.</p></div>
+      </div>
+      <p class="cta-row">
+        <a class="cta" href="https://retrodistro.com" style="background:#fff;color:#141416;border-color:#fff">Explore Distro ↗</a>
+        <a class="cta" href="https://retrofetcher.com" style="background:transparent;color:#fff;border-color:#fff">Explore Fetcher ↗</a>
+      </p>
+    </div>
+  </section>
+<ThemeGallery/>
+</main>
+<footer class="colophon" id="colophon">
+  <a class="wordmark" href="#top">Retro<span class="gw">Gateway</span></a>
+  <div class="colophon-grid">
+    <div><h4>Colophon</h4><p>Retro Gateway connects the tools for collecting, preserving and building. Each project has its own development status, guides and release process. Application previews are genuine captures, not interface illustrations.</p><p>Catalogue design developed by Wren and Lyra with Peder. Pixel wordmark uses Silkscreen. The cabinet mark keeps its original colors across appearances. Published palette data is adapted from Zevarix Themes, with Gateway-specific designs identified separately.</p></div>
+    <div><h4>The collection</h4><nav aria-label="Collection">{products.map(p => <a href={"#" + p.id}>{p.name}</a>)}<a href="#loop">The loop</a><a href="#themes">Theme gallery</a></nav></div>
+    <div><h4>Elsewhere</h4><nav aria-label="External projects">{products.map(p => <a href={p.links[0][1]}>{p.name} ↗</a>)}<a href="https://github.com/zevarix/themes">Zevarix Themes ↗</a><a href="https://github.com/zevarix/retro-gateway">Retro Gateway on GitHub ↗</a></nav></div>
+  </div>
+  <div class="legal"><span>Copyright (c) 2026 Peder Klockmann</span><span>The Retro Gateway Collection · Vol. 01</span></div>
+</footer>
+<dialog class="jump-dialog" id="jumpDialog" aria-labelledby="jumpTitle">
+  <div class="jump-box"><div class="jump-head"><span id="jumpTitle" class="kicker">Jump to</span><input id="jumpInput" type="search" placeholder="Search sections…" aria-label="Search sections" autocomplete="off"/><button id="jumpClose" type="button" aria-label="Close jump dialog">×</button></div><ul id="jumpList" class="jump-list"></ul><div class="jump-foot"><span>↑↓ Move</span><span>Enter Jump</span><span>Esc Close</span><span>Ctrl K anywhere</span></div></div>
+</dialog>
+</div>
+</div>
+<script>import "../scripts/catalogue";</script>
+</body>
+</html>

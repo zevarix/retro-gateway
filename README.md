@@ -1,2 +1,15 @@
-# retro-gateway
-The umbrella website for the Retro collection ecosystem.
+# Retro Gateway
+
+The catalogue for Retro Fetcher, Retro Distro, Arcade Builders and Zevarix Themes.
+
+## Development
+
+Use Node 24. Run `npm install`, `npm run dev`, `npm run check` and `npm run build`. `npm run preview` serves the static build in `dist/`. The initial implementation is a source branch, not a publication.
+
+- `src/data/products.ts`: verified project copy and screenshot metadata.
+- `src/data/themes.ts`: selected upstream palettes, Grey Box adaptation and labeled proposals.
+- `src/components/`: reusable application spreads, sliding appearance control and theme gallery.
+- `src/styles/catalogue.css`: Wren's approved catalogue visual system, without the mockup review chrome.
+- `public/screenshots/`: byte-identical native images, see [capture provenance](docs/screenshots.md).
+
+The website has no accounts or analytics. Fonts are currently loaded from Google Fonts with system fallbacks; self-hosting and a locked dependency installation are follow-up qualification items. No generated UI images are used. Screenshot mode follows the binary Light/Dark control, not the selected palette.
