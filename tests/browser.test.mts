@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
 
 const url = "http://127.0.0.1:4321";
 const captureDir = "artifacts/browser";
@@ -26,6 +27,8 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
       try {
         const page = await context.newPage();
         const errors:string[] = [];
+        const externalRequests:string[]=[];
+        page.on("request",request=>{if(!request.url().startsWith(url)&&!request.url().startsWith("data:"))externalRequests.push(request.url());});
         page.on("pageerror",error=>errors.push(error.message));
         await page.goto(url);
         await page.waitForFunction(()=>document.documentElement.dataset["mode"]==="light");
@@ -60,8 +63,31 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
         await page.keyboard.press("Escape");
         assert.equal(await page.locator("#jumpDialog").evaluate(element=>(element as HTMLDialogElement).open),false);
         assert.deepEqual(errors,[]);
+        assert.deepEqual(externalRequests,[],"Site resources must be self-contained");
+        if(viewport.width===3840) {
+          const frame=await page.locator("#frame").boundingBox();
+          assert.ok(frame && frame.width>=viewport.width*.65,"4K frame must use the available space");
+        }
       } finally { await context.close(); }
     }
+    const auditContext = await browser.newContext({viewport:{width:1440,height:900},colorScheme:"light",reducedMotion:"reduce"});
+    try {
+      const page=await auditContext.newPage();
+      await page.goto(url);
+      await page.waitForFunction(()=>document.documentElement.dataset["mode"]==="light");
+      const ids=await page.locator(".swatch-card").evaluateAll(cards=>cards.map(card=>card.getAttribute("data-palette")).filter((id):id is string=>id!==null));
+      const violations:string[]=[];
+      for(const id of ids) {
+        await page.locator(`.swatch-card[data-palette="${id}"]`).click();
+        for(const mode of ["light","dark"] as const) {
+          await page.locator(`header.masthead [data-appearance="${mode}"]`).click();
+          await page.waitForFunction(expected=>document.documentElement.dataset["mode"]===expected,mode);
+          const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","best-practice"]).analyze();
+          for(const v of result.violations) violations.push(`${id}/${mode}: ${v.id} ${v.nodes.map(node=>node.target.join(" ")+" "+node.failureSummary).join("; ")}`);
+        }
+      }
+      assert.deepEqual(violations,[],"Accessibility violations across theme gallery");
+    } finally { await auditContext.close(); }
     const context = await browser.newContext({colorScheme:"dark"});
     try {
       const page = await context.newPage();

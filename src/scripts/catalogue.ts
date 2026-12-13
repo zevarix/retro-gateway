@@ -32,7 +32,9 @@ function contrast(a:string,b:string):number {
   return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
 }
 function textColor(candidate:string,fallback:string,backgrounds:readonly string[]):string {
-  return backgrounds.every(b=>contrast(candidate,b)>=4.5)?candidate:fallback;
+  const choices=[candidate,fallback,"#161616","#f9f9f9"];
+  return choices.find(color=>backgrounds.every(b=>contrast(color,b)>=4.5)) ??
+    choices.reduce((best,color)=>Math.min(...backgrounds.map(b=>contrast(color,b)))>Math.min(...backgrounds.map(b=>contrast(best,b)))?color:best);
 }
 
 function applyTheme(): void {
@@ -46,13 +48,19 @@ function applyTheme(): void {
   // Preserve exported upstream values; make site text legible on both surfaces.
   root.style.setProperty("--ink2",textColor(v.ink2,v.ink,[v.ground,v.card,v.panel]));
   root.style.setProperty("--ink3",textColor(v.ink3,v.ink,[v.ground,v.card,v.panel]));
-  root.style.setProperty("--detail",textColor(v.detail,v.ink,[v.ground,v.card]));
-  root.style.setProperty("--focus",v.ink);
+  const detail=textColor(v.detail,v.ink,[v.ground,v.card,v.panel]);
+  root.style.setProperty("--detail",detail);
+  root.style.setProperty("--detail-on",textColor("#ffffff","#161616",[detail]));
+  root.style.setProperty("--side-text",textColor("#f2f2f0","#161616",[v.sidebar]));
+  root.style.setProperty("--side-muted",textColor("#cfd3da","#161616",[v.sidebar]));
+  root.style.setProperty("--side-accent",textColor(p.pop[2] ?? "#a7d8bc","#f2f2f0",[v.sidebar]));
+  root.style.setProperty("--side-brand",textColor("#ff8985","#f2f2f0",[v.sidebar]));
+  root.style.setProperty("--focus",detail);
   p.pop.forEach((color,index)=>root.style.setProperty("--pop"+(index+1),color));
   const status = mode==="light"
     ? {"word-red":"#c1272d","amber-ink":"#8a5f00","amber-bg":"#f8edd3","green-ink":"#1d7a38","green-bg":"#e3f0e6","info-ink":"#175cd3","info-bg":"#e8effc"}
     : {"word-red":"#f0524f","amber-ink":"#d2a24a","amber-bg":"#3a2f14","green-ink":"#4caf6a","green-bg":"#17301f","info-ink":"#7ea2ec","info-bg":"#16264a"};
-  for(const [token,value] of Object.entries(status))root.style.setProperty("--"+token,value);
+  for(const [token,value] of Object.entries(status))root.style.setProperty("--"+token,token==="word-red"?textColor(value,v.ink,[v.card,v.ground]):value);
   document.querySelectorAll<HTMLButtonElement>("[data-appearance]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset["appearance"]===mode)));
   document.querySelectorAll<HTMLElement>(".mode-toggle").forEach(toggle=>toggle.dataset["mode"]=mode);
   document.querySelectorAll<HTMLButtonElement>(".swatch-card[data-palette]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset["palette"]===p.id)));
