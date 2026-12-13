@@ -22,14 +22,16 @@ Do not bypass certificate verification.
 
 ## Zevarix project domains
 
-Peder identified `themes.zevarix.com` as the intended Themes website and
-`plt.zevarix.com` as the website for Pantheon Local Tools (PLT). On December 13, neither new
-hostname resolved from the control host. Themes' current GitHub Pages site
-still uses its existing working URL and has no custom domain configured.
-Keep the existing Themes CTA and repository link until its new HTTPS origin
-serves the correct site. Then update the CTA and verify its destination in
-the live browser. PLT remains separate from the retro catalogue; the
-Zevarix Studios colophon link connects the broader portfolio.
+Themes now has the verified custom domain `https://themes.zevarix.com/`.
+On December 13, 2026 the direct HTTPS URL returned HTTP 200, the former
+GitHub Pages URL redirected to it, and GitHub reported verified domain
+ownership and HTTPS enforcement. Link directly to the new site while
+retaining the Themes repository link.
+
+`plt.zevarix.com` is the intended Pantheon Local Tools (PLT) website.
+It did not resolve in the latest check and remains a separate project,
+not part of the retro catalogue. The Zevarix Studios colophon link
+connects the broader portfolio.
 
 ## Reviewed artifact promotion
 
