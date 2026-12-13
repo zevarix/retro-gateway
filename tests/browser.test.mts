@@ -44,6 +44,16 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
             await img.evaluate(element=>(element as HTMLImageElement).decode());
             assert.ok(await img.evaluate(element=>(element as HTMLImageElement).naturalWidth>0));
           }
+          const footer = page.locator("footer.colophon");
+          for (const [name,href] of [
+            ["Maintained by Peder Klockmann","https://www.pederklockmann.com/"],
+            ["Zevarix Studios","https://zevarix.com/"],
+          ] as const) {
+            const link = footer.getByRole("link",{name,exact:true});
+            assert.equal(await link.count(),1);
+            assert.ok(await link.isVisible());
+            assert.equal(await link.getAttribute("href"),href);
+          }
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow at "+viewport.width);
           await page.evaluate(()=>document.fonts.ready);
           await page.evaluate(()=>scrollTo(0,0));

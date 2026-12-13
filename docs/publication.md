@@ -20,6 +20,17 @@ restored. HTTPS enforcement remains off in Pages and is owned by
 [Arcade Builders #3](https://github.com/zevarix/arcade-builders/issues/3).
 Do not bypass certificate verification.
 
+## Zevarix project domains
+
+Peder identified `themes.zevarix.com` as the intended Themes website and
+`plt.zevarix.com` as a separate project website. On December 13, neither new
+hostname resolved from the control host. Themes' current GitHub Pages site
+still uses its existing working URL and has no custom domain configured.
+Keep the existing Themes CTA and repository link until its new HTTPS origin
+serves the correct site. Then update the CTA and verify its destination in
+the live browser. PLT remains separate from the retro catalogue; the
+Zevarix Studios colophon link connects the broader portfolio.
+
 ## Reviewed artifact promotion
 
 The manual-only **Publish reviewed site** workflow takes the exact reviewed
