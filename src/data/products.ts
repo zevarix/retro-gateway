@@ -59,17 +59,17 @@ export const products = [
     "captures": {
       "light": {
         "file": "fetcher-light.png",
-        "alt": "Retro Fetcher Browse view with two selected catalogs and Add 2 to plan",
-        "label": "Browse catalogs · Intel macOS · Light"
+        "alt": "Retro Fetcher Plan and review with a selected source for Tobu Tobu Girl Deluxe in the Game Boy Color catalog, light mode",
+        "label": "Plan & review · Linux 5a78b43 · Light"
       },
       "dark": {
         "file": "fetcher-dark.png",
-        "alt": "Retro Fetcher Activity Components view in dark mode",
-        "label": "Activity components · Intel macOS · Dark"
+        "alt": "Retro Fetcher Plan and review with the same selected Game Boy Color catalog row, dark mode",
+        "label": "Plan & review · Linux 5a78b43 · Dark"
       }
     },
-    "provenance": "Published native documentation captures; controlled sample data.",
-    "captureLink": "https://github.com/zevarix/retro-fetcher/blob/main/docs/screenshots/README.md"
+    "provenance": "Matched native qualification captures of the same real catalog record; historical build 5a78b43.",
+    "captureLink": "https://github.com/zevarix/retro-fetcher/blob/5de25d036f7ab53386abb82cf21833718f28665b/docs/design/2026-12-05-catalog-desktop-redesign/native-final-qualification/README.md"
   },
   {
     "id": "rg002",
