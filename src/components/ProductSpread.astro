@@ -1,0 +1,39 @@
+---
+import type { Product, Mode } from "../data/products";
+interface Props { product: Product; flip?: boolean }
+const {product, flip = false} = Astro.props;
+const modes = ["light", "dark"] as const satisfies readonly Mode[];
+const asset = (name: string) => import.meta.env.BASE_URL + "screenshots/" + name;
+---
+<section class="block" id={product.id} aria-labelledby={product.id + "-title"}>
+  <div class="section-head">
+    <p class="kicker" style="margin:0">Catalogue entry <span class="rgno">{product.number}</span> / {product.role}</p>
+    <span class="folio">Vol. 01 · p. {product.page}</span>
+  </div>
+  <div class:list={["spread", {flip}]}>
+    <div>
+      <div class="cat-line">
+        <span class="status-stack"><span class:list={["pill",product.statusClass]}><span class="pill-icon" aria-hidden="true">◐</span>{product.status}</span><span class="status-note">{product.note}</span></span>
+        <span class="mono">{product.keywords}</span>
+      </div>
+      <h2 class="display sm" id={product.id + "-title"}>{product.name}</h2>
+      <p class="lede" style="margin-bottom:.6rem"><strong>{product.tagline}</strong></p>
+      <p class="body-copy">{product.copy}</p>
+      <ul class="features">{product.features.map(([title, description]) => <li><span class="tick" aria-hidden="true">▸</span><span><b>{title}</b> {description}</span></li>)}</ul>
+      <table class="spec"><tbody>{product.spec.map(([label,value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>
+      <p class="cta-row">{product.links.map(([label,url],index) => <a class:list={["cta",{secondary:index>0}]} href={url}>{label}</a>)}</p>
+    </div>
+    <div>
+      {modes.map(mode => {
+        const capture = product.captures[mode];
+        return <figure class={"capture-" + mode}>
+          <div class="appwin">
+            <div class="appwin-head">{product.name} · {capture.label}</div>
+            <a class="capture-link" href={asset(capture.file)}><img class="capture-image" src={asset(capture.file)} alt={capture.alt} loading="lazy" decoding="async" /></a>
+          </div>
+          <figcaption class="capture-caption">{product.provenance} <a href={asset(capture.file)}>Open full-size capture</a> · <a href={product.captureLink}>Capture details</a></figcaption>
+        </figure>;
+      })}
+    </div>
+  </div>
+</section>

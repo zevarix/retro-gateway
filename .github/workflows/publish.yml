@@ -1,0 +1,90 @@
+name: Publish reviewed site
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Exact reviewed commit on main (40-character SHA)
+        required: true
+        type: string
+      validation_run_id:
+        description: Successful Validate site push run for that commit
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: github-pages-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    steps:
+      - name: Check approved revision and validation run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          RUN_ID: ${{ inputs.validation_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$REVIEWED_SHA"
+          workflow_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml" --jq .id)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -e --arg sha "$REVIEWED_SHA" --argjson workflow "$workflow_id" '
+              .workflow_id == $workflow and .head_sha == $sha and .head_branch == "main"
+              and .event == "push" and .status == "completed" and .conclusion == "success"
+            ' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/pages" |
+            jq -e '.build_type == "workflow" and .cname == "retrogateway.com"' >/dev/null
+      - name: Retrieve the exact validated static artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: retro-gateway-static-site
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.validation_run_id }}
+          path: dist
+      - name: Check artifact contents
+        run: |
+          set -euo pipefail
+          for path in index.html og-image.png robots.txt sitemap.xml licenses/fonts.txt licenses/themes.txt; do
+            test -s "dist/$path"
+          done
+          test -z "$(find dist -type l -print -quit)"
+          grep -Fq 'https://retrogateway.com/' dist/index.html
+      - name: Package validated artifact for Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: prepare
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recheck production revision and destination
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$REVIEWED_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/pages" |
+            jq -e '.build_type == "workflow" and .cname == "retrogateway.com"' >/dev/null
+      - name: Deploy the reviewed artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
