@@ -40,8 +40,7 @@ unexercised until the destination and deployment are authorized.
 
 ## Release boundary
 
-- Finish the current Fetcher matching screenshot refresh (#2), inspect the
-  exact final browser artifacts and check product links.
+- Matching native screenshot pairs are in place (see [capture provenance](screenshots.md)). Inspect the exact final browser artifacts and check product links before integration.
 - Review and integrate the exact approved website candidate under the
   repository's merge policy.
 - Obtain the applicable authorization for GitHub Pages configuration and

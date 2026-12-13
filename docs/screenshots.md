@@ -1,11 +1,11 @@
 # Genuine application captures
 
-All six assets are genuine application captures. Fetcher and Arcade Builders images were copied byte-for-byte from documented product repositories; Distro images were captured directly from the qualified desktop candidate. Git blob IDs were checked against their source bytes. No recoloring or generated application imagery is used. A screenshot demonstrates the named build and screen, not general release acceptance.
+All six assets are genuine application captures. Fetcher and Distro images were captured directly from current source-equivalent development or qualified desktop builds; Arcade Builders images were copied byte-for-byte from its documented product repository. Git blob IDs were checked against their source bytes. No recoloring or generated application imagery is used. A screenshot demonstrates the named build and screen, not general release acceptance.
 
 | Asset | Source | Git blob |
 |---|---|---|
-| fetcher-light.png | [Fetcher selected review, Light](https://github.com/zevarix/retro-fetcher/blob/2df29481fea12cc3d4934f46988aac49d6b1174e/docs/design/2026-12-05-catalog-desktop-redesign/native-final-qualification/transfer-65-selected-details-light.png) | `47600572e377ea2dc6c1f99f2006736cb8a2a3d0` |
-| fetcher-dark.png | [Fetcher selected review, Dark](https://github.com/zevarix/retro-fetcher/blob/2df29481fea12cc3d4934f46988aac49d6b1174e/docs/design/2026-12-05-catalog-desktop-redesign/native-final-qualification/transfer-64b-selected-details-dark.png) | `df581613725caf01a84c5a066438791cde4618e3` |
+| fetcher-light.png | Native Linux 2df2948 Plan & review, Light (see below) | `c9b84bcd32851eb6ed56d0a7d3218c84cdc8020a` |
+| fetcher-dark.png | Native Linux 2df2948 Plan & review, Dark (see below) | `8876d6b1639a28e56cb1479dfadb7ca74b8dacd7` |
 | distro-light.png | Native Linux e155e40 Library, Light (see below) | `00e78effdb2ec9525eb88c7eb5dfe15ae29144af` |
 | distro-dark.png | Native Linux e155e40 Library, Dark (see below) | `62378d58c8f6a9145a5676b4664bc2dde5d8de26` |
 | arcade-light.webp | [Arcade studio](https://github.com/zevarix/arcade-builders/blob/main/docs/screenshots/studio-light.webp) | `b5ffc9f75cd10e70e7c4449a0ed33c0f415a9c80` |
@@ -13,10 +13,14 @@ All six assets are genuine application captures. Fetcher and Arcade Builders ima
 
 ## Matched Fetcher captures
 
-The Linux/X11 pair at application source `5a78b43967c3209acbc6d1dedfb1ea63bf910754` shows the same 1000 × 680 Plan & review view, three-catalog plan, selected Game Boy Color record (Tobu Tobu Girl Deluxe), selected-source state, and inspector position. Both original pixels were inspected for publication safety. The upstream [manifest](https://github.com/zevarix/retro-fetcher/blob/2df29481fea12cc3d4934f46988aac49d6b1174e/docs/design/2026-12-05-catalog-desktop-redesign/native-final-qualification/manifest.json) identifies the original files, build and SHA-256 digests. The real record and controlled sample run are documented in the upstream qualification, not a fabricated application view.
+Captured December 13, 2026 UTC, from an unmodified Linux development build of integrated application source `2df29481fea12cc3d4934f46988aac49d6b1174e`, tree `e4ad8464320b5a7fa5d8708eb5eba566ed5b93ce`. The tree matches the reviewed native Windows/Mac candidate `6d18591c36958fae361b4f5909c457871fd4fce7` from [Fetcher #260](https://github.com/zevarix/retro-fetcher/pull/260). At capture time, current Fetcher main `d93a2d1b8f6c98db02fedb1dcac04876f840c32c` differed only in website copy. The executable was built with the locked dependencies on Rust 1.100.1; SHA-256 `2541eba6042cce681a554871fa6d5d4fd4788c9697367236ee53722ebcba50cb`. This is a fresh native preview of the current application source, not a claim that the Linux package or entire workflow has passed release qualification.
 
-- Light SHA-256: `869e52757fa346f2d2850d0e8325e1be82f8ea4a35b74c2cf14dc5cc83e23e56`.
-- Dark SHA-256: `9f95de84275bfce671c1a1b33bbd99ff5309ddff8bb72d5783523f637c83089e`.
+The actual desktop ran in a disposable Ubuntu 24.04 container, a fresh profile and a private X11 display with software rendering. Browse loaded 6,014 real catalog listings. The ordinary UI admitted the complete Game Boy No-Intro catalog version 20261210-113935 (823,343 bytes of metadata, 2,006 entries); the catalog inspector reported verified admission. The USA region filter showed 680 entries: 679 unchecked and one needing review, zero selected sources. The first visible row, 10-Pin Bowling (USA) (Proto), was selected. The two unedited 1600 × 960 Plan & review window captures preserve the same selected row, region, state counts, scroll position and build; only the appearance changes. Both were visually inspected for publication safety. No game payloads, private collections, source discovery, transfers or external credentials were used. The original capture files were transferred byte-exactly and independently rehashed. The disposable container was removed.
+
+- Light SHA-256: `a842e6355c08981e863d441358b7d063f9248061d8dbc6d4f244cba7ce507381`.
+- Dark SHA-256: `37fddce250ac2be9714884f725791e17854cc4007bcbd9b5a873441cb5c42188`.
+
+The previous historical matched pair is retained in Git history. The earlier failed blank-window and incompatible local DAT attempts are not publication assets.
 
 ## Matched Distro captures
 
@@ -29,6 +33,6 @@ An isolated sample Archive and application profile were created on Ubuntu 26.04 
 - Light SHA-256: `5219e4a124c4585e0e3ed9ced5bde262494fc7ae2a503829f292906734a8ea33`.
 - Dark SHA-256: `783b3713bd643d0fdc7c3fa6fbab37f088e6e73ccc4c2f3034bfb2ebcf6caaa8`.
 
-## Remaining work
+## Review status
 
-All three applications now have matching-screen pairs. Refresh Fetcher to a current qualified candidate (the existing matching pair is historical) before final publication. Preserve real, publication-safe data and exact capture provenance; do not access personal collections, interrupt another active worker, or manufacture screenshots.
+All three featured applications now have genuine matching-screen light/dark pairs, with their actual build and capture provenance recorded. Fetcher's new pair is a native development capture of the same application source tree qualified on Windows and Mac. Distro retains the qualified e155e40 candidate walkthrough; Arcade Builders retains its documented pair. Refresh assets when material application UI changes warrant it. The images demonstrate the pictured states, not release readiness.
