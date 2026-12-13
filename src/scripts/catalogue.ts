@@ -39,8 +39,8 @@ function applyTheme(): void {
   const p:Palette = getPalette(state.palette);
   const mode:Mode = state.mode ?? (preference.matches?"dark":"light");
   const v = p[mode];
-  root.dataset.mode=mode;
-  root.dataset.palette=p.id;
+  root.dataset["mode"]=mode;
+  root.dataset["palette"]=p.id;
   root.style.colorScheme=mode;
   for(const [token,value] of Object.entries(v)) root.style.setProperty("--"+token,value);
   // Preserve exported upstream values; make site text legible on both surfaces.
@@ -53,9 +53,9 @@ function applyTheme(): void {
     ? {"word-red":"#c1272d","amber-ink":"#8a5f00","amber-bg":"#f8edd3","green-ink":"#1d7a38","green-bg":"#e3f0e6","info-ink":"#175cd3","info-bg":"#e8effc"}
     : {"word-red":"#f0524f","amber-ink":"#d2a24a","amber-bg":"#3a2f14","green-ink":"#4caf6a","green-bg":"#17301f","info-ink":"#7ea2ec","info-bg":"#16264a"};
   for(const [token,value] of Object.entries(status))root.style.setProperty("--"+token,value);
-  document.querySelectorAll<HTMLButtonElement>("[data-appearance]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.appearance===mode)));
-  document.querySelectorAll<HTMLElement>(".mode-toggle").forEach(toggle=>toggle.dataset.mode=mode);
-  document.querySelectorAll<HTMLButtonElement>("[data-palette]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.palette===p.id)));
+  document.querySelectorAll<HTMLButtonElement>("[data-appearance]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset["appearance"]===mode)));
+  document.querySelectorAll<HTMLElement>(".mode-toggle").forEach(toggle=>toggle.dataset["mode"]=mode);
+  document.querySelectorAll<HTMLButtonElement>(".swatch-card[data-palette]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset["palette"]===p.id)));
   const name=document.getElementById("nowShowingName");
   const currentMode=document.getElementById("nowShowingMode");
   const swatches=document.getElementById("nowShowingSwatches");
@@ -64,10 +64,10 @@ function applyTheme(): void {
   if(swatches)swatches.replaceChildren(...p.pop.map(color=>{const swatch=document.createElement("i");swatch.style.background=color;return swatch;}));
 }
 document.querySelectorAll<HTMLButtonElement>("[data-appearance]").forEach(button=>button.addEventListener("click",()=>{
-  if(isMode(button.dataset.appearance)){state.mode=button.dataset.appearance;persist();applyTheme();}
+  if(isMode(button.dataset["appearance"])){state.mode=button.dataset["appearance"];persist();applyTheme();}
 }));
-document.querySelectorAll<HTMLButtonElement>("[data-palette]").forEach(button=>button.addEventListener("click",()=>{
-  state.palette=getPalette(button.dataset.palette??"").id;persist();applyTheme();
+document.querySelectorAll<HTMLButtonElement>(".swatch-card[data-palette]").forEach(button=>button.addEventListener("click",()=>{
+  state.palette=getPalette(button.dataset["palette"]??"").id;persist();applyTheme();
 }));
 preference.addEventListener("change",()=>{if(state.mode===null)applyTheme();});
 document.getElementById("exportPaletteGallery")?.addEventListener("click",()=>{

@@ -11,13 +11,15 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "tsc --noEmit",
-    "test": "node --test tests/*.test.mts"
+    "test": "node --test tests/catalogue.test.mts",
+    "test:browser": "node --test tests/browser.test.mts"
   },
   "dependencies": {
     "astro": "7.4.13"
   },
   "devDependencies": {
     "typescript": "6.0.3",
-    "@types/node": "22.20.8"
+    "@types/node": "22.20.8",
+    "playwright": "1.63.0"
   }
 }
