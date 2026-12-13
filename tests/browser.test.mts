@@ -44,7 +44,11 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
             await img.evaluate(element=>(element as HTMLImageElement).decode());
             assert.ok(await img.evaluate(element=>(element as HTMLImageElement).naturalWidth>0));
           }
+          const themeGallery = page.locator("#themes");
+          assert.equal(await themeGallery.getByRole("link",{name:"Explore Zevarix Themes ↗",exact:true}).getAttribute("href"),"https://themes.zevarix.com/");
+          assert.equal(await themeGallery.getByRole("link",{name:"GitHub repository",exact:true}).getAttribute("href"),"https://github.com/zevarix/themes");
           const footer = page.locator("footer.colophon");
+          assert.equal(await footer.getByRole("link",{name:"Zevarix Themes ↗",exact:true}).getAttribute("href"),"https://themes.zevarix.com/");
           for (const [name,href] of [
             ["Maintained by Peder Klockmann","https://www.pederklockmann.com/"],
             ["Zevarix Studios","https://zevarix.com/"],
