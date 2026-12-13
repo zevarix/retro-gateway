@@ -79,6 +79,20 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical);
       assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), canonical);
       assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
+      const socialUrl = canonical + "og-image.png";
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), socialUrl);
+      assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"), socialUrl);
+      assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary_large_image");
+      assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute("content"), "1280");
+      assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute("content"), "640");
+      const social = await page.request.get(url + "/og-image.png");
+      assert.ok(social.ok());
+      assert.match(social.headers()["content-type"] ?? "", /^image\/png/);
+      const socialBytes = await social.body();
+      assert.equal(socialBytes.subarray(0,8).toString("hex"), "89504e470d0a1a0a");
+      assert.equal(socialBytes.readUInt32BE(16), 1280);
+      assert.equal(socialBytes.readUInt32BE(20), 640);
+      assert.ok(socialBytes.length < 1_000_000, "Social image must be below 1 MB");
       const integrity = await page.evaluate(() => {
         const ids = [...document.querySelectorAll<HTMLElement>("[id]")].map(element => element.id);
         return {

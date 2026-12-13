@@ -17,6 +17,24 @@ the public Arcade Builders repository until the project has a verified HTTPS
 website. Do not disable certificate verification or downgrade the public CTA
 to HTTP.
 
+## Reviewed artifact promotion
+
+The manual-only **Publish reviewed site** workflow takes the exact reviewed
+main commit SHA and the successful **Validate site** push run ID for that
+commit. It refuses a different branch, stale main revision, failed or unrelated
+validation run, or Pages configuration without the expected custom domain.
+It downloads the named static-site artifact from that exact run instead of
+rebuilding a different candidate. The deploy job rechecks main and the
+destination before promoting the artifact through the github-pages environment.
+
+No push or pull request triggers publication. Before an authorized first
+deployment, enable GitHub Actions as the Pages source, configure
+retrogateway.com, and restrict the github-pages environment to main with the
+available review protections. The workflow does not enable Pages or configure
+the domain. Verify HTTPS once GitHub has issued the matching certificate;
+never bypass certificate validation. The production workflow remains
+unexercised until the destination and deployment are authorized.
+
 ## Release boundary
 
 - Finish the current Fetcher matching screenshot refresh (#2), inspect the
@@ -30,4 +48,4 @@ to HTTP.
   both appearances, the images, navigation, crawler files and license
   notices. Recheck Arcade Builders HTTPS before restoring its direct CTA.
 
-This branch does not enable Pages, modify DNS, or deploy the website.
+This branch prepares the manual publication workflow, but does not enable Pages, modify DNS, dispatch that workflow, or deploy the website.

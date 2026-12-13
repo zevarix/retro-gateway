@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "tsc --noEmit",
     "test": "node --test tests/catalogue.test.mts",
-    "test:browser": "node --test tests/browser.test.mts"
+    "test:browser": "node --test tests/browser.test.mts",
+    "render:social": "node scripts/render-social-card.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "5.3.1",
