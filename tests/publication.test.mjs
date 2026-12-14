@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { publicationPaths, verifyResponse } from "../scripts/verify-publication.mjs";
+import { indexNowKeyFile, publicationPaths, verifyResponse } from "../scripts/verify-publication.mjs";
 
 const canonical = "https://retrogateway.com/";
 const expected = Buffer.from("reviewed bytes");
@@ -47,8 +47,8 @@ test("publication rejects downgrades, foreign hosts, wrong paths and redirect lo
 });
 
 test("publication checks both root representations, crawler files and aliases", () => {
-  assert.equal(publicationPaths.length, 10);
-  for (const path of ["/index.html", "/robots.txt", "/sitemap.xml", "/og-image.png", "/licenses/fonts.txt", "/licenses/themes.txt"]) {
+  assert.equal(publicationPaths.length, 11);
+  for (const path of ["/index.html", "/robots.txt", "/sitemap.xml", "/og-image.png", "/licenses/fonts.txt", "/licenses/themes.txt", "/" + indexNowKeyFile]) {
     assert.ok(publicationPaths.some(([url, file]) => url === "https://retrogateway.com" + path && file === path));
   }
 });

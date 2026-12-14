@@ -3,13 +3,14 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const origin = "https://retrogateway.com";
+export const indexNowKeyFile = "indexnow-ba11e09034a14adfb30a8b84a5f7153e.txt";
 const wwwRoot = "https://www.retrogateway.com/";
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 
 export const publicationPaths = [
   [origin + "/", "/index.html", origin + "/"],
   [origin + "/index.html", "/index.html", origin + "/index.html"],
-  ...["robots.txt", "sitemap.xml", "og-image.png", "licenses/fonts.txt", "licenses/themes.txt"]
+  ...["robots.txt", "sitemap.xml", "og-image.png", "licenses/fonts.txt", "licenses/themes.txt", indexNowKeyFile]
     .map(file => [origin + "/" + file, "/" + file, origin + "/" + file]),
   ["http://retrogateway.com/", "/index.html", origin + "/"],
   ["http://www.retrogateway.com/", "/index.html", origin + "/"],
