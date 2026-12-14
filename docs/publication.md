@@ -16,8 +16,8 @@ Pages now reports an approved certificate for both arcade.builders and
 www.arcade.builders (expires March 13, 2027). Normal verified HTTPS requests
 to the homepage, www alias and handbook returned HTTP 200; www redirects to
 the HTTPS apex. The direct website CTA and separate repository link are
-restored. HTTPS enforcement remains off in Pages and is owned by
-[Arcade Builders #3](https://github.com/zevarix/arcade-builders/issues/3).
+restored. HTTPS enforcement and the secure cutover were subsequently
+verified in [Arcade Builders #3](https://github.com/zevarix/arcade-builders/issues/3).
 Do not bypass certificate verification.
 
 ## Zevarix project domains
@@ -28,10 +28,11 @@ GitHub Pages URL redirected to it, and GitHub reported verified domain
 ownership and HTTPS enforcement. Link directly to the new site while
 retaining the Themes repository link.
 
-`plt.zevarix.com` is the intended Pantheon Local Tools (PLT) website.
-It did not resolve in the latest check and remains a separate project,
-not part of the retro catalogue. The Zevarix Studios colophon link
-connects the broader portfolio.
+`https://plt.zevarix.com/` is the verified Pantheon Local Tools (PLT)
+website. Its migration preserves the legacy signed APT entry point
+([PLT #179](https://github.com/zevarix/pantheon-local-tools/issues/179)).
+PLT remains a separate project, not part of the retro catalogue. The
+Zevarix Studios colophon link connects the broader portfolio.
 
 ## Reviewed artifact promotion
 
@@ -48,8 +49,18 @@ deployment, enable GitHub Actions as the Pages source, configure
 retrogateway.com, and restrict the github-pages environment to main with the
 available review protections. The workflow does not enable Pages or configure
 the domain. Verify HTTPS once GitHub has issued the matching certificate;
-never bypass certificate validation. The production workflow remains
-unexercised until the destination and deployment are authorized.
+never bypass certificate validation. The production domain is verified and HTTPS enforcement is enabled.
+
+After deploying, a separate read-only job retrieves the same validated
+artifact and compares its bytes with ordinary live GET responses. It checks
+the root, explicit index, sitemap, robots, social image, license notices,
+and canonical HTTPS redirects. An empty HTTP 200, altered or stale body,
+unexpected destination, or TLS failure does not satisfy this gate. Bounded
+retries allow propagation; a persistent mismatch fails the workflow.
+The job has no publication permission and does not automatically redeploy.
+This check detects delivery regressions such as
+[issue #7](https://github.com/zevarix/retro-gateway/issues/7); it cannot prove
+future cache stability.
 
 ## Release boundary
 
@@ -63,4 +74,6 @@ unexercised until the destination and deployment are authorized.
   both appearances, the images, navigation, crawler files and license
   notices. Recheck all external project links at launch.
 
-This branch prepares the manual publication workflow, but does not enable Pages, modify DNS, dispatch that workflow, or deploy the website.
+Workflow edits do not grant production publication authority. Run the
+manual gate only for an approved exact artifact. Successful live acceptance
+is separate from ongoing monitoring of public availability.
