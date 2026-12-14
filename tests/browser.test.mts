@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
+import { palettes } from "../src/data/themes.ts";
 
 const url = "http://127.0.0.1:4321";
 const captureDir = "artifacts/browser";
@@ -139,6 +140,12 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
       const themesLicense = await page.request.get(url + "/licenses/themes.txt");
       assert.ok(themesLicense.ok());
       assert.equal(await themesLicense.text(), await readFile(new URL("../public/licenses/themes.txt", import.meta.url), "utf8"));
+      const exportPromise = page.waitForEvent("download");
+      await page.getByRole("button",{name:"Export gallery palettes (JSON)"}).click();
+      const galleryDownload = await exportPromise;
+      assert.equal(galleryDownload.suggestedFilename(),"retro-gateway-palettes.json");
+      const galleryExport: unknown = JSON.parse(await readFile(await galleryDownload.path(),"utf8"));
+      assert.deepEqual(galleryExport,{pack:"retro-gateway-gallery",palettes});
       const ids=await page.locator(".swatch-card").evaluateAll(cards=>cards.map(card=>card.getAttribute("data-palette")).filter((id):id is string=>id!==null));
       const violations:string[]=[];
       for(const id of ids) {
