@@ -10,6 +10,11 @@ on:
         description: Successful Validate site push run for that commit
         required: true
         type: string
+      notify_indexnow:
+        description: Notify IndexNow of a newly published or genuinely updated homepage (once)
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -54,7 +59,7 @@ jobs:
       - name: Check artifact contents
         run: |
           set -euo pipefail
-          for path in index.html og-image.png robots.txt sitemap.xml licenses/fonts.txt licenses/themes.txt; do
+          for path in index.html og-image.png robots.txt sitemap.xml licenses/fonts.txt licenses/themes.txt indexnow-ba11e09034a14adfb30a8b84a5f7153e.txt; do
             test -s "dist/$path"
           done
           test -z "$(find dist -type l -print -quit)"
@@ -129,3 +134,7 @@ jobs:
           done
           echo 'Live publication did not match the reviewed artifact' >&2
           exit 1
+
+      - name: Notify IndexNow about the reviewed homepage
+        if: inputs.notify_indexnow && github.run_attempt == '1'
+        run: node scripts/notify-indexnow.mjs dist

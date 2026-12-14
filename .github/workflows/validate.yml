@@ -51,7 +51,7 @@ jobs:
       - name: Check publication inputs
         run: |
           set -euo pipefail
-          for path in index.html og-image.png robots.txt sitemap.xml licenses/fonts.txt licenses/themes.txt; do
+          for path in index.html og-image.png robots.txt sitemap.xml licenses/fonts.txt licenses/themes.txt indexnow-ba11e09034a14adfb30a8b84a5f7153e.txt; do
             test -s "dist/$path"
           done
           test -z "$(find dist -type l -print -quit)"

@@ -62,6 +62,25 @@ This check detects delivery regressions such as
 [issue #7](https://github.com/zevarix/retro-gateway/issues/7); it cannot prove
 future cache stability.
 
+## Search discovery notification
+
+The site ships a deliberately public IndexNow host-verification text file.
+The live artifact comparison includes that file. The manual publication
+workflow has an optional **notify_indexnow** checkbox, off by default.
+Enable it only for the initial canonical homepage notification or a
+genuine homepage content update that has not already been notified.
+
+After successful live verification, the notification script rechecks the
+homepage and public ownership file against the same artifact, then sends
+one HTTPS POST for the canonical homepage to the official IndexNow API.
+HTTP 200 means receipt; 202 means receipt with key validation pending.
+Neither proves indexing or ranking. The step does not automatically retry,
+and workflow reruns skip it to avoid repeating an uncertain submission.
+Record the result before considering a separate notification. Google uses
+its own sitemap and Search Console mechanisms, not IndexNow.
+
+See the [official protocol](https://www.indexnow.org/documentation).
+
 ## Release boundary
 
 - Matching native screenshot pairs are in place (see [capture provenance](screenshots.md)). Inspect the exact final browser artifacts and check product links before integration.
