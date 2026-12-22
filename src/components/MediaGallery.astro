@@ -1,0 +1,68 @@
+---
+import type { Mode } from "../data/products";
+
+const modes = ["light", "dark"] as const satisfies readonly Mode[];
+const asset = (name: string) => import.meta.env.BASE_URL + "screenshots/" + name;
+
+const captures: Record<Mode, { file: string; alt: string; label: string }> = {
+  light: {
+    file: "media-light.png",
+    alt: "Orbit Retro Media interactive gallery showing paired Illustrated and Outline icons with Sega 32X selected in the inspector on a light surface",
+    label: "Orbit gallery · v0.3.0 · Light",
+  },
+  dark: {
+    file: "media-dark.png",
+    alt: "Orbit Retro Media interactive gallery showing paired Illustrated and Outline icons with Sega 32X selected in the inspector on a dark surface",
+    label: "Orbit gallery · v0.3.0 · Dark",
+  },
+};
+---
+<section class="block" id="media" aria-labelledby="media-title">
+  <div class="section-head">
+    <p class="kicker" style="margin:0">RG-005 / Shared technology</p>
+    <span class="folio">Vol. 01 · p. 07</span>
+  </div>
+  <div class="spread">
+    <div>
+      <div class="cat-line">
+        <span class="status-stack">
+          <span class="pill green"><span class="pill-icon" aria-hidden="true">●</span>Release v0.3.0</span>
+          <span class="status-note">Offline SVG library</span>
+        </span>
+        <span class="mono">Systems · Media · Files</span>
+      </div>
+      <h2 class="display sm" id="media-title">Retro Media</h2>
+      <p class="lede" style="margin-bottom:.6rem"><strong>Orbit — Icons for every platform and medium.</strong></p>
+      <p class="body-copy">Scalable offline SVG icons for retro systems, physical game media, archives and supporting files. Each key ships in Illustrated, Compact and tintable Outline variants, with an interactive gallery for searching, previewing logical sizes and copying assets or integration snippets.</p>
+      <ul class="features">
+        <li><span class="tick" aria-hidden="true">▸</span><span><b>Three coordinated styles.</b> Full-detail Illustrated art, simplified Compact art through 32 logical pixels, and <code>currentColor</code> Outlines that adapt to any theme.</span></li>
+        <li><span class="tick" aria-hidden="true">▸</span><span><b>Interactive gallery.</b> Search by key, name or family, preview light and dark surfaces, test outline tints and copy ready-to-use SVG or code snippets.</span></li>
+        <li><span class="tick" aria-hidden="true">▸</span><span><b>Multi-ecosystem distribution.</b> Available as a zero-dependency Rust <code>no_std</code> crate with optional style features, npm/TypeScript, Iconify JSON, Python and Qt/CMake resources.</span></li>
+      </ul>
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">Role</th><td>Shared offline icon library and gallery</td></tr>
+          <tr><th scope="row">Stack</th><td>Rust no_std · npm / TypeScript · Iconify · Python · Qt / CMake</td></tr>
+          <tr><th scope="row">License</th><td>Apache-2.0</td></tr>
+          <tr><th scope="row">Status</th><td>v0.3.0 release</td></tr>
+        </tbody>
+      </table>
+      <p class="cta-row">
+        <a class="cta" href="https://zevarix.github.io/retro-media/">Explore Retro Media Gallery ↗</a>
+        <a class="cta secondary" href="https://github.com/zevarix/retro-media">GitHub repository</a>
+      </p>
+    </div>
+    <div>
+      {modes.map(mode => {
+        const capture = captures[mode];
+        return <figure class={"capture-" + mode}>
+          <div class="appwin">
+            <div class="appwin-head">Retro Media · {capture.label}</div>
+            <a class="capture-link" href={asset(capture.file)}><img class="capture-image" src={asset(capture.file)} alt={capture.alt} loading="lazy" decoding="async" /></a>
+          </div>
+          <figcaption class="capture-caption">Matched light/dark captures of the Orbit interactive GitHub Pages gallery. <a href={asset(capture.file)}>Open full-size capture</a> · <a href="https://github.com/zevarix/retro-media">Repository</a></figcaption>
+        </figure>;
+      })}
+    </div>
+  </div>
+</section>

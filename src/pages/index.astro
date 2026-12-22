@@ -17,6 +17,7 @@ import "../styles/catalogue.css";
 import ModeToggle from "../components/ModeToggle.astro";
 import ProductSpread from "../components/ProductSpread.astro";
 import ThemeGallery from "../components/ThemeGallery.astro";
+import MediaGallery from "../components/MediaGallery.astro";
 import {products} from "../data/products";
 if (!Astro.site) throw new Error("The production site origin must be configured");
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -72,6 +73,7 @@ const description = "Discover, preserve, prepare and build. The Retro Gateway fa
       <a href="#arcade"><span class="catno" aria-hidden="true">RG-003</span>Arcade Builders</a>
       <a href="#loop">The loop</a>
       <a href="#themes">Theme gallery</a>
+      <a href="#media">Icon gallery</a>
       <a href="https://github.com/zevarix/retro-gateway">GitHub ↗</a>
     </nav>
   </header>
@@ -93,6 +95,7 @@ const description = "Discover, preserve, prepare and build. The Retro Gateway fa
         {products.map(p => <li><span class="no rg">{p.number}</span><a href={"#" + p.id}>{p.name}</a><span class="pg">p. {p.page}</span></li>)}
         <li><span class="no">LOOP</span><a href="#loop">Identify → Fill the gaps → Prepare</a><span class="pg">p. 05</span></li>
         <li><span class="no">THEMES</span><a href="#themes">Zevarix Themes — Pick a shell</a><span class="pg">p. 06</span></li>
+        <li><span class="no">MEDIA</span><a href="#media">Retro Media — Orbit icon gallery</a><span class="pg">p. 07</span></li>
       </ol>
     </div>
   </div>
@@ -155,13 +158,14 @@ const description = "Discover, preserve, prepare and build. The Retro Gateway fa
     </div>
   </section>
 <ThemeGallery/>
+<MediaGallery/>
 </main>
 <footer class="colophon" id="colophon">
   <a class="wordmark" href="#top">Retro<span class="gw">Gateway</span></a>
   <div class="colophon-grid">
     <div><h2>Colophon</h2><p>Retro Gateway connects the tools for collecting, preserving and building. Each project has its own development status, guides and release process. Application previews are genuine captures, not interface illustrations.</p><p>Catalogue design developed by Wren and Lyra with Peder. Pixel wordmark uses the locally bundled Silkscreen font. The cabinet mark keeps its original colors across appearances. Published palette data is adapted from Zevarix Themes, with Gateway-specific designs identified separately.</p></div>
-    <div><h2>The collection</h2><nav aria-label="Collection">{products.map(p => <a href={"#" + p.id}>{p.name}</a>)}<a href="#loop">The loop</a><a href="#themes">Theme gallery</a></nav></div>
-    <div><h2>Elsewhere</h2><nav aria-label="External projects">{products.map(p => <a href={p.links[0][1]}>{p.name} ↗</a>)}<a href="https://themes.zevarix.com/">Zevarix Themes ↗</a><a href="https://github.com/zevarix/retro-gateway">Retro Gateway on GitHub ↗</a><a href="https://www.pederklockmann.com/">Maintained by Peder Klockmann</a><a href="https://zevarix.com/">Zevarix Studios</a></nav></div>
+    <div><h2>The collection</h2><nav aria-label="Collection">{products.map(p => <a href={"#" + p.id}>{p.name}</a>)}<a href="#loop">The loop</a><a href="#themes">Theme gallery</a><a href="#media">Icon gallery</a></nav></div>
+    <div><h2>Elsewhere</h2><nav aria-label="External projects">{products.map(p => <a href={p.links[0][1]}>{p.name} ↗</a>)}<a href="https://themes.zevarix.com/">Zevarix Themes ↗</a><a href="https://zevarix.github.io/retro-media/">Retro Media ↗</a><a href="https://github.com/zevarix/retro-gateway">Retro Gateway on GitHub ↗</a><a href="https://www.pederklockmann.com/">Maintained by Peder Klockmann</a><a href="https://zevarix.com/">Zevarix Studios</a></nav></div>
   </div>
   <div class="legal"><span>Copyright (c) 2026 Peder Klockmann</span><span>The Retro Gateway Collection · Vol. 01</span><span><a href={import.meta.env.BASE_URL + "licenses/fonts.txt"}>Font licenses</a> · <a href={import.meta.env.BASE_URL + "licenses/themes.txt"}>Theme license</a></span></div>
 </footer>

@@ -90,6 +90,7 @@ const destinations=[
   ...products.map(p=>({label:p.name,number:p.number,target:p.id})),
   {label:"The loop — guided setup",number:"LOOP",target:"loop"},
   {label:"Zevarix Themes — Theme gallery",number:"THEMES",target:"themes"},
+  {label:"Retro Media — Orbit icon gallery",number:"MEDIA",target:"media"},
   {label:"Colophon",number:"END",target:"colophon"}
 ];
 function setupJump():void {

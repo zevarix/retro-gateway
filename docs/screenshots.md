@@ -10,6 +10,8 @@ All six assets are genuine application captures. Fetcher and Distro images were 
 | distro-dark.png | Native Linux e155e40 Library, Dark (see below) | `62378d58c8f6a9145a5676b4664bc2dde5d8de26` |
 | arcade-light.webp | [Arcade studio](https://github.com/zevarix/arcade-builders/blob/main/docs/screenshots/studio-light.webp) | `b5ffc9f75cd10e70e7c4449a0ed33c0f415a9c80` |
 | arcade-dark.webp | [Arcade studio](https://github.com/zevarix/arcade-builders/blob/main/docs/screenshots/studio-dark.webp) | `9a12be031dc59205307b4985f49a73dae9c059b9` |
+| media-light.png | Orbit Retro Media interactive gallery, Light (`retro-media/docs/index.html`) | `5baa7edf9d802bbd085607e26c2817c346d098d5` |
+| media-dark.png | Orbit Retro Media interactive gallery, Dark (`retro-media/docs/index.html`) | `cf32dd535443941df48070852080c10b5cb0a7dc` |
 
 ## Matched Fetcher captures
 
@@ -32,6 +34,13 @@ An isolated sample Archive and application profile were created on Ubuntu 26.04 
 - DAT SHA-256: `521bba4ab57c5beeb0f4d836c95235163d0651b1483dfd9e1814f19e2ea44118`.
 - Light SHA-256: `5219e4a124c4585e0e3ed9ced5bde262494fc7ae2a503829f292906734a8ea33`.
 - Dark SHA-256: `783b3713bd643d0fdc7c3fa6fbab37f088e6e73ccc4c2f3034bfb2ebcf6caaa8`.
+
+## Matched Retro Media gallery captures
+
+Captured directly from `retro-media/docs/index.html` at 1440 × 900 with the same viewport, icon selection (`32x`) and Split preview mode; only the Light/Dark surface toggle changed between captures.
+
+- Light SHA-256: `e133e9280f948b6eccbbc9a6704a3a41c2519cc4738a09fddb012f3af7c7a806`.
+- Dark SHA-256: `0a50ba48db7356e836042ac6d221f3a3614ae5c165eddeeb752d98f49f115096`.
 
 ## Review status
 
