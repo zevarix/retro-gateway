@@ -9,6 +9,10 @@ test("all featured projects have both genuine mode assets",()=>{
     assert.ok(existsSync(path));assert.ok(readFileSync(path).length>1000);
     assert.ok(p.captures[mode].alt.length>10);
   }
+  for(const file of ["media-light.png","media-dark.png"]) {
+    const path=new URL("../public/screenshots/"+file,import.meta.url);
+    assert.ok(existsSync(path));assert.ok(readFileSync(path).length>1000);
+  }
 });
 test("theme gallery preserves the intended IDs and source attribution",()=>{
   assert.equal(palettes.length,10);assert.equal(new Set(palettes.map(p=>p.id)).size,10);

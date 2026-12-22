@@ -37,7 +37,7 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
           await page.waitForFunction(expected=>document.documentElement.dataset["mode"]===expected,mode);
           assert.equal(await page.locator(`[data-appearance="${mode}"][aria-pressed="true"]`).count(),2);
           assert.equal(await page.locator(".swatch-card[aria-pressed='true']").count(),1);
-          assert.equal(await page.locator(`.capture-${mode}:visible img`).count(),3);
+          assert.equal(await page.locator(`.capture-${mode}:visible img`).count(),4);
           assert.equal(await page.locator(`.capture-${mode==="light"?"dark":"light"}:visible img`).count(),0);
           for (const img of await page.locator(`.capture-${mode}:visible img`).all()) {
             await img.scrollIntoViewIfNeeded();
@@ -47,8 +47,12 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
           const themeGallery = page.locator("#themes");
           assert.equal(await themeGallery.getByRole("link",{name:"Explore Zevarix Themes ↗",exact:true}).getAttribute("href"),"https://themes.zevarix.com/");
           assert.equal(await themeGallery.getByRole("link",{name:"GitHub repository",exact:true}).getAttribute("href"),"https://github.com/zevarix/themes");
+          const mediaGallery = page.locator("#media");
+          assert.equal(await mediaGallery.getByRole("link",{name:"Explore Retro Media Gallery ↗",exact:true}).getAttribute("href"),"https://zevarix.github.io/retro-media/");
+          assert.equal(await mediaGallery.getByRole("link",{name:"GitHub repository",exact:true}).getAttribute("href"),"https://github.com/zevarix/retro-media");
           const footer = page.locator("footer.colophon");
           assert.equal(await footer.getByRole("link",{name:"Zevarix Themes ↗",exact:true}).getAttribute("href"),"https://themes.zevarix.com/");
+          assert.equal(await footer.getByRole("link",{name:"Retro Media ↗",exact:true}).getAttribute("href"),"https://zevarix.github.io/retro-media/");
           for (const [name,href] of [
             ["Maintained by Peder Klockmann","https://www.pederklockmann.com/"],
             ["Zevarix Studios","https://zevarix.com/"],
@@ -157,7 +161,7 @@ test("catalogue: appearance, authentic captures, navigation and responsive layou
       const page = await context.newPage();
       await page.goto(url);
       await page.waitForFunction(()=>document.documentElement.dataset["mode"]==="dark");
-      assert.equal(await page.locator(".capture-dark:visible img").count(),3);
+      assert.equal(await page.locator(".capture-dark:visible img").count(),4);
     } finally { await context.close(); }
   } finally {
     await browser?.close();
