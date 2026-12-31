@@ -1,6 +1,6 @@
 import type { Mode } from "./products";
 export interface Tokens { ground:string; card:string; panel:string; ink:string; ink2:string; ink3:string; line:string; sidebar:string; detail:string }
-export interface Palette { id:string; name:string; proposal:boolean; source:string; upstream:{path:string;blob:string;id:string}|null; pop:readonly string[]; light:Tokens; dark:Tokens }
+export interface Palette { id:string; name:string; proposal:boolean; source:string; upstream:{repository:string;commit:string;path:string;blob:string;id:string}|null; pop:readonly string[]; light:Tokens; dark:Tokens }
 export const palettes = [
   {
     "id": "grey-box",
@@ -43,6 +43,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/consoles/nintendo/themes.json",
       "blob": "cf5b88800916839ec1a4d34091944ac1fd050b83",
       "id": "nessy"
@@ -82,6 +84,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/consoles/nintendo/themes.json",
       "blob": "cf5b88800916839ec1a4d34091944ac1fd050b83",
       "id": "snessy"
@@ -121,6 +125,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/consoles/nintendo/themes.json",
       "blob": "cf5b88800916839ec1a4d34091944ac1fd050b83",
       "id": "cubed"
@@ -160,6 +166,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/consoles/nintendo/themes.json",
       "blob": "cf5b88800916839ec1a4d34091944ac1fd050b83",
       "id": "dotty"
@@ -199,6 +207,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/consoles/sega/themes.json",
       "blob": "33dab35d9ca2e7cdb3ffc47a43b63e9e299fc4ae",
       "id": "genny"
@@ -238,6 +248,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/consoles/sega/themes.json",
       "blob": "33dab35d9ca2e7cdb3ffc47a43b63e9e299fc4ae",
       "id": "dreamy"
@@ -277,6 +289,8 @@ export const palettes = [
     "proposal": false,
     "source": "Zevarix Themes",
     "upstream": {
+      "repository": "https://github.com/zevarix/themes",
+      "commit": "fdd5374ee9d052a859731a2527a211d43b65b006",
       "path": "gaming/arcade/themes.json",
       "blob": "1beccfc6b3476327b5c71ea130a3d1176344828b",
       "id": "cps2"
